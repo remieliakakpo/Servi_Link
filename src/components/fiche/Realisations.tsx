@@ -59,7 +59,7 @@ export function BlocRealisations({ pro, serveur }: { pro: Pro; serveur: Media[] 
       ) : <p className="muet realisations-vide">Pas encore de photos ni de vidéos publiées.</p>}
       <Link href="/vitrine/publier" className="encart-pro-media">
         <span className="encart-pro-media-icone"><Camera size={22} aria-hidden="true" /></span>
-        <span><strong>Vous êtes ce professionnel ?</strong>Filmez votre travail et publiez-le en un geste. ServiLink vérifie puis l&apos;affiche ici.</span>
+        <span><strong>Vous êtes ce professionnel&nbsp;?</strong>Filmez votre travail et publiez-le en un geste. ServiLink vérifie puis l&apos;affiche ici.</span>
         <ChevronRight size={20} aria-hidden="true" />
       </Link>
     </section>

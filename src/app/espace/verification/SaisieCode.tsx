@@ -17,8 +17,10 @@ export function SaisieCode({ canal, destination, suite }: { canal: "email" | "sm
   }, [attente]);
 
   function saisir(i: number, valeur: string) {
-    const v = valeur.replace(/\D/g, "");
-    if (v.length > 1) { // collage ou remplissage automatique
+    let v = valeur.replace(/\D/g, "");
+    // La case avait déjà un chiffre et on en tape un autre : on garde le nouveau (avant, « 1 » + « 2 » était lu comme un collage « 12 »)
+    if (v.length === 2 && chiffres[i]) v = v.startsWith(chiffres[i]) ? v.slice(1) : v.slice(0, 1);
+    if (v.length > 1) { // collage ou remplissage automatique du code entier
       const tout = v.slice(0, 6).split("");
       setChiffres([...tout, ...Array(6 - tout.length).fill("")]);
       cases.current[Math.min(tout.length, 5)]?.focus();
@@ -26,6 +28,13 @@ export function SaisieCode({ canal, destination, suite }: { canal: "email" | "sm
     }
     const n = [...chiffres]; n[i] = v; setChiffres(n);
     if (v && i < 5) cases.current[i + 1]?.focus();
+  }
+
+  /** Effacer : vide la case (ou la précédente si celle-ci est déjà vide) et recule. */
+  function effacer(i: number) {
+    const n = [...chiffres];
+    n[n[i] ? i : Math.max(0, i - 1)] = ""; setChiffres(n);
+    cases.current[Math.max(0, i - 1)]?.focus();
   }
 
   return (
@@ -40,7 +49,8 @@ export function SaisieCode({ canal, destination, suite }: { canal: "email" | "sm
             <input key={i} ref={(el) => { cases.current[i] = el; }} value={c} inputMode="numeric" maxLength={i === 0 ? 6 : 1}
               autoComplete={i === 0 ? "one-time-code" : "off"} autoFocus={i === 0} aria-label={`Chiffre ${i + 1}`}
               onChange={(e) => saisir(i, e.target.value)}
-              onKeyDown={(e) => { if (e.key === "Backspace" && !c && i > 0) cases.current[i - 1]?.focus(); }} />
+              onFocus={(e) => e.currentTarget.select()}
+              onKeyDown={(e) => { if (e.key === "Backspace") { e.preventDefault(); effacer(i); } }} />
           ))}
         </div>
         {(etat.erreur || renvoi.erreur) && <p className="alerte" role="alert">{etat.erreur ?? renvoi.erreur}</p>}

@@ -7,7 +7,7 @@ marqués « Pas encore vérifié par ServiLink ». Les prix des matériaux sont 
 ## 1. Préparer l'ordinateur (une seule fois)
 
 1. Installe **Node.js 20 ou plus récent** : https://nodejs.org (version « LTS »).
-2. Dézippe `servilink-code-2026-11-27-lancement.zip` dans un dossier, par exemple `Documents/servilink`.
+2. Dézippe `servilink-code-2026-11-28-v4.zip` dans un dossier, par exemple `Documents/servilink`.
 3. Ouvre un terminal dans ce dossier (Windows : clic droit dans le dossier > « Ouvrir dans le terminal »), puis tape :
 
 ```

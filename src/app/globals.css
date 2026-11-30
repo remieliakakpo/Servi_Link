@@ -1173,3 +1173,32 @@ svg, img, video { flex-shrink: 0; }
   .duo .carte-action > svg:last-child { grid-column: 2; grid-row: 1; align-self: start; }
   .duo .carte-action strong { font-size: clamp(.92rem, 4.3vw, 1.05rem); overflow-wrap: normal; }
 }
+/* ---------- Bilan qualité (30/11) ---------- */
+/* Vitrine : la vidéo et la photo tiennent toujours dans l'écran (avant, sur tablette et ordinateur,
+   une vidéo verticale dépassait en hauteur, était coupée et ne démarrait pas seule) */
+.vitrine-rail { grid-template-rows: 100%; }
+.vitrine-media { overflow: hidden; min-height: 0; }
+.vitrine-media img, .vitrine-media video { position: absolute; inset: 0; }
+/* Tablette et ordinateur : le fil reste une colonne de téléphone au centre, comme les autres réseaux de vidéos */
+@media (min-width: 700px) {
+  .vitrine-fil, .vitrine-haut { max-width: 520px; margin-inline: auto; }
+  .vitrine-fil { box-shadow: 0 0 0 1px rgb(255 255 255 / .06); }
+}
+/* Annuaire : la barre Tous / Artisans / Fournisseurs / Filtrer reste alignée sur la liste (ordinateur) */
+.corps-chevauche > .haut-collant { margin-inline: auto; }
+/* Petits téléphones (320 px) : « Filtrer et trier » passe à la ligne au lieu d'être coupé, le compteur ne chevauche plus l'ordre */
+@media (max-width: 359px) {
+  .haut-collant .segments { flex-wrap: wrap; overflow: visible; }
+  .compteur { flex-wrap: wrap; }
+  .compteur form > span[aria-hidden] { display: none; }
+}
+/* Écrans bas (petits téléphones, paysage) : la colonne de boutons de la Vitrine ne touche plus l'en-tête */
+@media (max-height: 680px) {
+  .vitrine-actions { gap: 6px; bottom: 14px; }
+  .vitrine-action { font-size: .66rem; }
+  .vitrine-action > span { width: 42px; height: 42px; }
+  .vitrine-action:not(.vitrine-avatar) > span svg { width: 20px; height: 20px; }
+  .vitrine-avatar > span { width: 48px; height: 48px; }
+  .vitrine-signaler > span { width: 32px; height: 32px; }
+  .vitrine-infos { bottom: 14px; }
+}

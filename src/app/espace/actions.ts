@@ -39,7 +39,7 @@ export async function verifierCode(_: unknown, form: FormData): Promise<{ erreur
   if (code.length !== 6) return { erreur: "Le code a 6 chiffres." };
 
   if (modeDemo) {
-    if (code !== "123456") return { erreur: "Code incorrect. En mode démo, le code est 123456." };
+    if (code !== "123456") return { erreur: "Code incorrect. Vérifiez le code reçu et réessayez." };
     (await cookies()).set(COOKIE_DEMO, destination, { httpOnly: true, sameSite: "lax", path: "/", maxAge: 60 * 60 * 24 * 30 });
   } else {
     const sb = await supabaseServeur();
